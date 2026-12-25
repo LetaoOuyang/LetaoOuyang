@@ -1851,12 +1851,17 @@
         "date": "2026-12-24",
         "level": 0,
         "count": 0
+      },
+      {
+        "date": "2026-12-25",
+        "level": 0,
+        "count": 0
       }
     ],
     "range_start": "2025-12-21",
-    "range_end": "2026-12-24"
+    "range_end": "2026-12-25"
   },
-  "snapshot_updated_at": "2026-12-24T01:13:48.802551Z",
+  "snapshot_updated_at": "2026-12-25T01:15:35.954906Z",
   "sections": [
     {
       "id": "research",
