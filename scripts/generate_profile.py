@@ -25,10 +25,10 @@ PANEL = "contributions.svg"
 
 # The line is drawn for a light and a dark page; "page" is the ground each theme is read against.
 THEMES = {
-    "light": {"page": "#ffffff", "ink": "#0b0b0b", "muted": "#70706c", "accent": "#2200ff",
-              "line": "#000000", "rule": 0.22, "dash": 0.17},
-    "dark": {"page": "#0d1117", "ink": "#f1f0ee", "muted": "#94938d", "accent": "#9d8cff",
-             "line": "#ffffff", "rule": 0.30, "dash": 0.22},
+    "light": {"page": "#ffffff", "ink": "#33343B", "muted": "#48547C", "accent": "#48547C",
+              "line": "#48547C", "rule": 0.22, "dash": 0.17},
+    "dark": {"page": "#0d1117", "ink": "#CFE7F8", "muted": "#92AAD1", "accent": "#749DD0",
+             "line": "#92AAD1", "rule": 0.30, "dash": 0.22},
 }
 # The ledger's three widths. "left" is its title axis; the wide layout sets the trace on its prose axis.
 LAYOUTS = {

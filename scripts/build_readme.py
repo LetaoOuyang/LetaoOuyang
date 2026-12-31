@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build README.md from config/profile.json: a hero, five sections of work as a ledger, and the contribution line."""
+"""Build the profile, its reading guide, five lists of work and the contribution line."""
 
 from __future__ import annotations
 
@@ -55,17 +55,38 @@ def section(number: int, data: dict) -> str:
     lines = [entry(f'{LISTS}/{data["id"]}', "ledger", data["id"], f'{number:02d} {data["title"]}. {data["blurb"]}')]
     lines.extend(entry(target(item), "ledger", item["id"], f'{item["title"]}. {plain(item["line"])}')
                  for item in data["items"])
-    return "\n".join(["<p>", *lines, "</p>"])
+    return "\n".join([f'<p><a name="{data["id"]}"></a>', *lines, "</p>"])
+
+
+def guide(sections: list[dict]) -> str:
+    """Link directly to the paper and reproducible examples behind the opening claims."""
+    navigation = " · ".join(f'[{data["title"]}](#{data["id"]})' for data in sections)
+    works = {item["id"]: target(item) for data in sections for item in data["items"]}
+    execution = works["crowded-execution"] + "/blob/main"
+    agents = works["agent-evaluation-methodology"] + "/blob/main"
+    return "\n\n".join([
+        navigation,
+        f"**Crowded execution** · [Paper]({execution}/paper/paper.pdf) · "
+        f"[Reproduce]({execution}/computation/code/tables.py)<br>\n"
+        "I proved that a Nash equilibrium exists for every inventory profile in a model of singular price impact. "
+        "When six traders each sell one unit under power-law impact (γ = 0.42), competition costs **15.6% more** than coordination.",
+        f"**Agent evaluation** · [Filter]({agents}/src/icfa/origin.py) · "
+        f"[Reproduce]({agents}/reproduce/archive_census.py)<br>\n"
+        "I traced **1,824 of 24,836** assistant messages in τ²-bench retail to a scripted greeting. "
+        "My filter checks who wrote each message before feedback can change the agent’s prompt.",
+    ])
 
 
 def build(config: dict) -> str:
     identity = config["identity"]
     alt = f'{identity["name"]}. {identity["line"]}'
     parts = [
-        "<picture>",
+        "<p><picture>",
         f'  <source media="{HERO_TALL}" srcset="{RAW}/hero-mobile.webp">',
         f'  <img src="assets/hero.webp" alt="{escape(alt, quote=True)}" width="100%">',
-        "</picture>",
+        "</picture></p>",
+        "",
+        guide(config["sections"]),
         "",
     ]
     for number, data in enumerate(config["sections"], start=1):
