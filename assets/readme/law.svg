@@ -1,23 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="label" width="100%" height="48">
-<title id="label">Law</title>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="100%" height="48"><title id="title">Law</title>
 <style>
-.ink{fill:#33343b}.pen{stroke:#48547c}.number{fill:#51628a}
-.paper{fill:#f2f5fa}.edge{fill:#c9d4e5}.dot{fill:#8294b4}
+.ink{fill:#2b303a}.blue{fill:#48547c}.muted{fill:#53627a}.accent{fill:#5c7291}.paper{fill:#fbfaf7}.stroke{stroke:#b6bec9}.hair{stroke:#d4d8df}.pen{stroke:#48547c}.warm{fill:#836653}.plain{fill:#fff}
 @media(prefers-color-scheme:dark){
- .ink{fill:#edf2fa}.pen{stroke:#a8c6e9}.number{fill:#b7d1ef}
- .paper{fill:#1a2230}.edge{fill:#394961}.dot{fill:#92aad1}
+.ink{fill:#ece9e5}.blue{fill:#c7d7e9}.muted{fill:#bdc6d3}.accent{fill:#a7b9ce}.paper{fill:#191e25}.stroke{stroke:#5c6674}.hair{stroke:#3b434f}.pen{stroke:#b6cbe3}.warm{fill:#dfc3ab}.plain{fill:#0d1117}
 }
-.plain,.mini,.tiny{display:none}
-@media(max-width:91px){.full{display:none}.plain{display:inline}}
-@media(max-width:54px){.plain{display:none}.mini{display:inline}}
-@media(max-width:45px){.mini{display:none}.tiny{display:inline}}
-</style>
+.layout{display:none}.l0{display:inline}
+@media(min-width:31px){.l0{display:none}.l1{display:inline}}
+@media(min-width:51px){.l1{display:none}.l2{display:inline}}
+@media(min-width:55px){.l2{display:none}.l3{display:inline}}
+@media(min-width:59px){.l3{display:none}.l4{display:inline}}
+@media(min-width:63px){.l4{display:none}.l5{display:inline}}
+@media(min-width:67px){.l5{display:none}.l6{display:inline}}
+@media(min-width:71px){.l6{display:none}.l7{display:inline}}
+@media(min-width:76px){.l7{display:none}.l8{display:inline}}
+@media(min-width:82px){.l8{display:none}.l9{display:inline}}
+@media(min-width:89px){.l9{display:none}.l10{display:inline}}
+@media(min-width:96px){.l10{display:none}.l11{display:inline}}
+@media(min-width:105px){.l11{display:none}.l12{display:inline}}
+@media(min-width:115px){.l12{display:none}.l13{display:inline}}
+@media(min-width:126px){.l13{display:none}.l14{display:inline}}</style>
 <defs>
-<path id="g0" d="M50 0 50 31 194 44H207L206 0ZM149 0Q151 84 151 168Q151 251 151 328V392Q151 478 151 563Q151 649 149 733H263Q261 649 261 563Q260 477 260 386V326Q260 252 261 168Q261 85 263 0ZM206 0 207 35H561L508 8L550 202H596L591 0ZM50 702V733H366V702L220 690H194Z"/>
-<path id="g1" d="M189 -15Q128 -15 88 19Q49 54 49 116Q49 157 66 188Q84 219 125 244Q167 269 236 288Q277 300 325 312Q372 325 412 334V309Q372 299 331 288Q291 276 259 264Q200 242 173 209Q146 176 146 131Q146 85 170 62Q194 39 234 39Q255 39 275 47Q296 55 323 76Q349 97 386 135L397 85H369Q339 53 312 30Q285 8 256 -4Q227 -15 189 -15ZM460 -14Q413 -14 389 16Q365 46 361 98V101V367Q361 422 349 452Q338 483 314 495Q289 507 250 507Q222 507 194 499Q166 492 131 475L182 501L168 423Q164 390 150 376Q135 363 114 363Q72 363 63 402Q76 466 132 502Q189 539 281 539Q373 539 416 495Q460 452 460 355V103Q460 61 470 45Q480 30 499 30Q511 30 521 36Q531 42 544 58L560 43Q544 13 519 0Q494 -14 460 -14Z"/>
-<path id="g2" d="M228 -4 42 523H149L290 80L273 80L278 94L426 523H475L629 80H612L616 93L746 523H789L611 -4H566L410 452H437L430 434L273 -4ZM-6 494V523H249V494L126 484H93ZM336 494V523H569V494L467 484H440ZM645 494V523H846V494L766 484H750Z"/>
-<path id="g3" d="M288 -14Q215 -14 161 29Q106 72 76 158Q47 244 47 372Q47 499 76 583Q106 667 161 709Q215 750 288 750Q361 750 414 709Q468 667 498 583Q528 499 528 372Q528 244 498 158Q468 72 414 29Q361 -14 288 -14ZM288 83Q324 83 352 111Q380 139 396 203Q411 266 411 372Q411 477 396 539Q380 601 352 629Q324 656 288 656Q252 656 223 629Q195 601 179 539Q163 477 163 372Q163 266 179 203Q195 139 223 111Q252 83 288 83Z"/>
-<path id="g4" d="M269 -14Q211 -14 166 0Q121 14 87 37Q53 61 28 88L86 166Q119 134 161 110Q203 86 259 86Q300 86 330 100Q361 115 378 141Q395 168 395 205Q395 245 376 274Q356 304 310 320Q263 336 181 336V426Q253 426 294 442Q335 458 353 486Q371 515 371 551Q371 598 341 626Q312 653 261 653Q219 653 183 635Q147 616 115 586L52 662Q97 702 149 726Q201 750 265 750Q333 750 384 728Q436 706 465 663Q494 621 494 559Q494 497 460 453Q426 409 367 387V383Q410 372 444 347Q478 323 498 285Q518 248 518 198Q518 132 484 85Q450 37 394 12Q337 -14 269 -14Z"/>
-</defs>
-<rect class="paper" width="100%" height="48"/><rect class="edge" x="0" y="15" width="1" height="18"/><svg x="50%" y="24" width="1" height="1" overflow="visible"><g class="full"><g transform="translate(13 0)"><g class="number" transform="translate(-36.79 4.5) scale(0.011 -0.011)"><use href="#g3" x="0"/><use href="#g4" x="614"/></g><g transform="translate(-16.256 5.5)"><g class="ink" transform="translate(0 0) scale(0.016 -0.016)"><use href="#g0" x="0"/><use href="#g1" x="631"/><use href="#g2" x="1181"/></g></g></g></g><g class="plain"><g transform="translate(-16.256 5.6)"><g class="ink" transform="translate(0 0) scale(0.016 -0.016)"><use href="#g0" x="0"/><use href="#g1" x="631"/><use href="#g2" x="1181"/></g></g></g><g class="mini"><g transform="translate(-13.716 4.725)"><g class="ink" transform="translate(0 0) scale(0.0135 -0.0135)"><use href="#g0" x="0"/><use href="#g1" x="631"/><use href="#g2" x="1181"/></g></g></g><g class="tiny"><g transform="translate(-12.598 4.34)"><g class="ink" transform="translate(0 0) scale(0.0124 -0.0124)"><use href="#g0" x="0"/><use href="#g1" x="631"/><use href="#g2" x="1181"/></g></g></g></svg>
-</svg>
+<path id="g0" d="M24 0V12Q73 12 100 40Q115 55 121 79Q126 104 126 153V513Q126 565 120 590Q114 614 98 630Q84 643 67 648Q50 654 24 655V667H336V655Q309 654 292 648Q275 642 262 629Q245 613 239 589Q233 564 233 513V231Q233 167 237 135Q240 103 250 83Q267 48 301 31Q334 15 390 15Q448 15 488 31Q528 46 553 78Q570 100 581 128Q592 156 602 201L613 200L607 0Z"/>
+<path id="g1" d="M431 47 439 42Q421 -9 358 -9Q324 -9 301 8Q286 20 270 47Q237 18 220 9Q188 -9 146 -9Q93 -9 61 17Q30 43 30 87Q30 127 56 155Q70 170 89 179Q108 188 145 197Q187 208 207 215Q228 223 241 233Q257 244 263 259Q269 274 269 301Q269 358 247 385Q237 397 222 404Q207 412 190 412Q170 412 154 401Q139 391 131 373L119 345Q109 322 83 322Q67 322 56 333Q44 344 44 360Q44 385 80 402Q99 411 127 417Q155 422 182 422Q212 422 245 415Q277 407 299 395Q331 376 339 348Q343 333 343 298V118Q343 72 347 55Q355 21 387 21Q402 21 410 26Q419 31 431 47ZM270 240Q243 218 211 201Q176 182 162 172Q148 163 137 149Q114 121 114 83Q114 51 132 30Q150 9 177 9Q201 9 222 24Q244 39 254 63Q270 96 270 158Z"/>
+<path id="g2" d="M-9 415H181V405Q126 402 126 362Q126 343 146 281L205 99L288 319Q298 345 298 360Q298 402 247 405V415H434V405Q410 401 400 395Q384 384 384 362Q384 345 394 314L458 99L534 292Q549 330 549 350Q549 376 530 390Q521 398 497 405V415H640V405Q619 405 603 391Q592 383 582 366Q573 349 560 315L549 291L434 0H417L310 326L181 0H164L67 296L55 332Q39 380 22 393Q12 400 -9 405Z"/>
+</defs><path d="M0 0.75 H9999" stroke-width="0.94" class="stroke"/><path d="M0 47.2 H9999" stroke-width="0.85" class="hair"/><g class="layout l0"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-10.319 28) scale(0.0125 -0.0125)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l1"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-10.938 28.24) scale(0.01325 -0.01325)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l2"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-11.144 28.32) scale(0.0135 -0.0135)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l3"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-11.351 28.4) scale(0.01375 -0.01375)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l4"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-11.557 28.48) scale(0.014 -0.014)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l5"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-11.763 28.56) scale(0.01425 -0.01425)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l6"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-11.97 28.64) scale(0.0145 -0.0145)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l7"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-12.176 28.72) scale(0.01475 -0.01475)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l8"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-12.589 28.88) scale(0.01525 -0.01525)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l9"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-12.795 28.96) scale(0.0155 -0.0155)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l10"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-13.208 29.12) scale(0.016 -0.016)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l11"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-13.621 29.28) scale(0.0165 -0.0165)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l12"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-14.034 29.44) scale(0.017 -0.017)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l13"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-14.653 29.68) scale(0.01775 -0.01775)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g>
+<g class="layout l14"><svg x="50%" y="0" width="1" height="1" overflow="visible"><g class="blue" transform="translate(-15.891 30.16) scale(0.01925 -0.01925)"><use href="#g0" x="0"/><use href="#g1" x="610"/><use href="#g2" x="1037"/></g></svg></g></svg>
