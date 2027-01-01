@@ -102,7 +102,7 @@ def validate_sections(config: dict) -> None:
                 fail("Only the personal website may link outside its repository")
 
 
-def validate_static_svg(path: Path) -> ET.Element:
+def validate_static_svg(path: Path, *, guide_height: int | None = None) -> ET.Element:
     """An image of this page is static, self-contained and named for readers who cannot see it."""
     text = path.read_text(encoding="utf-8")
     lowered = text.casefold()
@@ -119,8 +119,13 @@ def validate_static_svg(path: Path) -> ET.Element:
         fail(f"{path.name} is not valid XML: {error}")
     if local_name(root.tag) != "svg":
         fail(f"{path.name} root element is not SVG")
-    if root.attrib.get("role") != "img" or not root.attrib.get("viewBox"):
-        fail(f"{path.name} lacks image role or viewBox")
+    if root.attrib.get("role") != "img":
+        fail(f"{path.name} lacks image role")
+    if guide_height is None:
+        if not root.attrib.get("viewBox"):
+            fail(f"{path.name} lacks a viewBox")
+    elif root.attrib.get("width") != "100%" or root.attrib.get("height") != str(guide_height):
+        fail(f"{path.name} must match the guide's fluid width and row height")
     if not any(local_name(element.tag) == "title" and (element.text or "").strip() for element in root):
         fail(f"{path.name} lacks an accessible title")
     outlines = {element.attrib["id"] for element in root.iter() if "id" in element.attrib}
@@ -170,14 +175,26 @@ def validate_readme() -> None:
     if text.count(build_readme.ACTIVITY_MARKER) != 1 or text.index(build_readme.ACTIVITY_MARKER) < text.rindex(
             f'{build_readme.LISTS}/{EXPECTED_SECTIONS[-1]}'):
         fail("README must place one contribution line after the last section")
+    sections = config["sections"]
+    guide_count = len(sections) + 6
+    navigation, works = parser.links[:guide_count], parser.links[guide_count:]
+    if [link["href"] for link in navigation[:len(sections)]] != ["#" + data["id"] for data in sections]:
+        fail("The profile guide must link to each section in reading order")
+    for index, link in enumerate(navigation):
+        if len(link["images"]) != 1 or not link["images"][0][1]:
+            fail("Every guide action must have one named drawing")
+        source, _ = link["images"][0]
+        if not source.startswith("assets/readme/") or not source.endswith(".svg"):
+            fail("The guide must use local SVG drawings")
+        validate_static_svg(ROOT / source, guide_height=48 if index < len(sections) else 38)
     expected_links = []
     for data in config["sections"]:
         expected_links.append(f'{build_readme.LISTS}/{data["id"]}')
         expected_links.extend(build_readme.target(item) for item in data["items"])
     expected_links.append(build_readme.DATA_NOTE)
-    if [link["href"] for link in parser.links] != expected_links:
+    if [link["href"] for link in works] != expected_links:
         fail("README work ordering or link destination differs from the configuration")
-    for link in parser.links:
+    for link in works:
         labels = [alt for _, alt in link["images"]]
         if len(labels) != len(build_readme.LAYOUTS) or not labels[0] or any(labels[1:]):
             fail(f'{link["href"]} must hold one drawing per layout and name itself once')

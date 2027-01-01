@@ -58,20 +58,43 @@ def section(number: int, data: dict) -> str:
     return "\n".join([f'<p><a name="{data["id"]}"></a>', *lines, "</p>"])
 
 
+GUIDE_WIDTHS = (25, 31, 15, 16, 13)
+
+
+def guide_link(target_url: str, graphic: str, label: str, width: int, height: int) -> str:
+    """Adjacent links share one row. Their images reflow at their own rendered widths."""
+    text = escape(label, quote=True)
+    return (
+        f'<a href="{escape(target_url, quote=True)}" title="{text}">'
+        f'<img src="assets/readme/{graphic}.svg" alt="{text}" '
+        f'width="{width}%" height="{height}" align="top"></a>'
+    )
+
+
 def guide(sections: list[dict]) -> str:
-    """Link directly to the paper and reproducible examples behind the opening claims."""
-    navigation = " · ".join(f'[{data["title"]}](#{data["id"]})' for data in sections)
+    """Keep each research example next to its primary evidence and replication script."""
+    tabs = (
+        guide_link("#" + data["id"], data["id"], data["title"], width, 48)
+        for data, width in zip(sections, GUIDE_WIDTHS, strict=True)
+    )
     works = {item["id"]: target(item) for data in sections for item in data["items"]}
     execution = works["crowded-execution"] + "/blob/main"
     agents = works["agent-evaluation-methodology"] + "/blob/main"
+
+    def heading(base: str, graphic: str, name: str, action: str, source: str, script: str) -> str:
+        diagram = guide_link(f"{base}/README.md#research-map", graphic, f"{name} · Research map", 52, 38)
+        evidence = guide_link(f"{base}/{source}", action.lower(), f"{name} · {action}", 19, 38)
+        reproduce = guide_link(f"{base}/{script}", "reproduce", f"Reproduce {name}", 29, 38)
+        return f"<p>{diagram}{evidence}{reproduce}</p>"
+
     return "\n\n".join([
-        navigation,
-        f"**Crowded execution** · [Paper]({execution}/paper/paper.pdf) · "
-        f"[Reproduce]({execution}/computation/code/tables.py)<br>\n"
+        "<p>" + "".join(tabs) + "</p>",
+        heading(execution, "execution", "Crowded execution", "Paper",
+                "paper/paper.pdf", "computation/code/tables.py"),
         "I proved that a Nash equilibrium exists for every inventory profile in a model of singular price impact. "
         "When six traders each sell one unit under power-law impact (γ = 0.42), competition costs **15.6% more** than coordination.",
-        f"**Agent evaluation** · [Filter]({agents}/src/icfa/origin.py) · "
-        f"[Reproduce]({agents}/reproduce/archive_census.py)<br>\n"
+        heading(agents, "agents", "Agent evaluation", "Filter",
+                "src/icfa/origin.py", "reproduce/archive_census.py"),
         "I traced **1,824 of 24,836** assistant messages in τ²-bench retail to a scripted greeting. "
         "My filter checks who wrote each message before feedback can change the agent’s prompt.",
     ])

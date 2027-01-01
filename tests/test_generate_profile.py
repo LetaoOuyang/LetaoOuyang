@@ -474,6 +474,28 @@ class ReadmeTests(unittest.TestCase):
                         self.assertEqual(readme.count(f'src="assets/ledger/{layout}/{item["id"]}.svg"'), 1)
                         self.assertEqual(readme.count(f'/ledger/{layout}-dark/{item["id"]}.svg"'), 1)
 
+    def test_guide_preserves_section_targets_and_distinct_reproduction_scripts(self) -> None:
+        sections = self.config["sections"]
+        guide = build_readme.guide(sections)
+        parser = validate_profile.ReadmeLinks()
+        parser.feed(guide)
+        parser.close()
+        self.assertEqual(sum(build_readme.GUIDE_WIDTHS), 100)
+        self.assertEqual([link["href"] for link in parser.links[:5]], [
+            "#research", "#engineering", "#law", "#blog", "#me",
+        ])
+        targets = [link["href"] for link in parser.links[5:]]
+        self.assertEqual(len(targets), 6)
+        for start in (0, 3):
+            base = targets[start].removesuffix("/README.md#research-map")
+            self.assertEqual(targets[start], base + "/README.md#research-map")
+            self.assertTrue(all(url.startswith(base + "/") for url in targets[start + 1:start + 3]))
+        self.assertTrue(targets[1].endswith("/paper/paper.pdf"))
+        self.assertTrue(targets[2].endswith("/computation/code/tables.py"))
+        self.assertTrue(targets[4].endswith("/src/icfa/origin.py"))
+        self.assertTrue(targets[5].endswith("/reproduce/archive_census.py"))
+        self.assertEqual(len({link["images"][0][1] for link in parser.links}), 11)
+
     def test_one_layout_shows_at_every_viewport_width(self) -> None:
         def matches(media: str, width: int) -> bool:
             """Whether a viewport of this width satisfies a media list of width ranges."""

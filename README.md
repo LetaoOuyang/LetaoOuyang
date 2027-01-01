@@ -3,12 +3,14 @@
   <img src="assets/hero.webp" alt="Theodore Ouyang. I think mathematically and work in artificial intelligence, building personal agents at a foundation model company." width="100%">
 </picture></p>
 
-[Research](#research) · [Engineering](#engineering) · [Law](#law) · [Blog](#blog) · [Me](#me)
+<p><a href="#research" title="Research"><img src="assets/readme/research.svg" alt="Research" width="25%" height="48" align="top"></a><a href="#engineering" title="Engineering"><img src="assets/readme/engineering.svg" alt="Engineering" width="31%" height="48" align="top"></a><a href="#law" title="Law"><img src="assets/readme/law.svg" alt="Law" width="15%" height="48" align="top"></a><a href="#blog" title="Blog"><img src="assets/readme/blog.svg" alt="Blog" width="16%" height="48" align="top"></a><a href="#me" title="Me"><img src="assets/readme/me.svg" alt="Me" width="13%" height="48" align="top"></a></p>
 
-**Crowded execution** · [Paper](https://github.com/LetaoOuyang/RESEARCH-Crowded-Execution-under-Singular-Price-Impact/blob/main/paper/paper.pdf) · [Reproduce](https://github.com/LetaoOuyang/RESEARCH-Crowded-Execution-under-Singular-Price-Impact/blob/main/computation/code/tables.py)<br>
+<p><a href="https://github.com/LetaoOuyang/RESEARCH-Crowded-Execution-under-Singular-Price-Impact/blob/main/README.md#research-map" title="Crowded execution · Research map"><img src="assets/readme/execution.svg" alt="Crowded execution · Research map" width="52%" height="38" align="top"></a><a href="https://github.com/LetaoOuyang/RESEARCH-Crowded-Execution-under-Singular-Price-Impact/blob/main/paper/paper.pdf" title="Crowded execution · Paper"><img src="assets/readme/paper.svg" alt="Crowded execution · Paper" width="19%" height="38" align="top"></a><a href="https://github.com/LetaoOuyang/RESEARCH-Crowded-Execution-under-Singular-Price-Impact/blob/main/computation/code/tables.py" title="Reproduce Crowded execution"><img src="assets/readme/reproduce.svg" alt="Reproduce Crowded execution" width="29%" height="38" align="top"></a></p>
+
 I proved that a Nash equilibrium exists for every inventory profile in a model of singular price impact. When six traders each sell one unit under power-law impact (γ = 0.42), competition costs **15.6% more** than coordination.
 
-**Agent evaluation** · [Filter](https://github.com/LetaoOuyang/RESEARCH-Agent-Evaluation-Methodology/blob/main/src/icfa/origin.py) · [Reproduce](https://github.com/LetaoOuyang/RESEARCH-Agent-Evaluation-Methodology/blob/main/reproduce/archive_census.py)<br>
+<p><a href="https://github.com/LetaoOuyang/RESEARCH-Agent-Evaluation-Methodology/blob/main/README.md#research-map" title="Agent evaluation · Research map"><img src="assets/readme/agents.svg" alt="Agent evaluation · Research map" width="52%" height="38" align="top"></a><a href="https://github.com/LetaoOuyang/RESEARCH-Agent-Evaluation-Methodology/blob/main/src/icfa/origin.py" title="Agent evaluation · Filter"><img src="assets/readme/filter.svg" alt="Agent evaluation · Filter" width="19%" height="38" align="top"></a><a href="https://github.com/LetaoOuyang/RESEARCH-Agent-Evaluation-Methodology/blob/main/reproduce/archive_census.py" title="Reproduce Agent evaluation"><img src="assets/readme/reproduce.svg" alt="Reproduce Agent evaluation" width="29%" height="38" align="top"></a></p>
+
 I traced **1,824 of 24,836** assistant messages in τ²-bench retail to a scripted greeting. My filter checks who wrote each message before feedback can change the agent’s prompt.
 
 <p><a name="research"></a>
