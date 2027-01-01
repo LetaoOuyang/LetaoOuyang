@@ -176,11 +176,24 @@ def validate_readme() -> None:
             f'{build_readme.LISTS}/{EXPECTED_SECTIONS[-1]}'):
         fail("README must place one contribution line after the last section")
     sections = config["sections"]
-    guide_count = len(sections) + 6
-    navigation, works = parser.links[:guide_count], parser.links[guide_count:]
-    if [link["href"] for link in navigation[:len(sections)]] != ["#" + data["id"] for data in sections]:
+    # The atlas has a single drawing and a plain-language example.
+    first = len(sections)
+    atlas, example = parser.links[first:first + 2]
+    if atlas["href"] != build_readme.ATLAS_URL or example != {"href": build_readme.ATLAS_EXAMPLE, "images": []}:
+        fail("The atlas must open the collection and its featured decision")
+    if text.count('<a name="research-atlas">') != 1 or text.count("<details>") != 1:
+        fail("The research example must be reachable in the profile")
+    if len(atlas["images"]) != 1 or atlas["images"][0][0] != "assets/readme/atlas.svg" or not atlas["images"][0][1]:
+        fail("The research atlas needs a named illustration")
+    validate_static_svg(ASSETS / "readme" / "atlas.svg", guide_height=104)
+    tabs = parser.links[:first]
+    feature_start = first + 2
+    feature_end = feature_start + 6
+    features = parser.links[feature_start:feature_end]
+    works = parser.links[feature_end:]
+    if [link["href"] for link in tabs] != ["#" + data["id"] for data in sections]:
         fail("The profile guide must link to each section in reading order")
-    for index, link in enumerate(navigation):
+    for index, link in enumerate(tabs + features):
         if len(link["images"]) != 1 or not link["images"][0][1]:
             fail("Every guide action must have one named drawing")
         source, _ = link["images"][0]

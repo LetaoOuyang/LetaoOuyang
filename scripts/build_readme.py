@@ -58,6 +58,10 @@ def section(number: int, data: dict) -> str:
     return "\n".join([f'<p><a name="{data["id"]}"></a>', *lines, "</p>"])
 
 
+ATLAS_URL = "https://theodore-ouyang-research-atlas.jiligualapiqiu.chatgpt.site/"
+ATLAS_EXAMPLE = ATLAS_URL + "?study=financial-llm&step=R6#path"
+
+
 GUIDE_WIDTHS = (25, 31, 15, 16, 13)
 
 
@@ -69,6 +73,26 @@ def guide_link(target_url: str, graphic: str, label: str, width: int, height: in
         f'<img src="assets/readme/{graphic}.svg" alt="{text}" '
         f'width="{width}%" height="{height}" align="top"></a>'
     )
+
+
+def research_atlas() -> str:
+    """Let readers follow one decision here or open the collection."""
+    lead = guide_link(
+        ATLAS_URL, "atlas", "Open the interactive Research Atlas for nine studies", 100, 104
+    )
+    return "\n".join([
+        f'<p><a name="research-atlas"></a>{lead}</p>',
+        "",
+        "<details>",
+        "<summary>What can 75.25% accuracy hide?</summary>",
+        "",
+        "My first financial language model got 76 of 101 examples right on the development set. "
+        "It called every example neutral. I started tracking "
+        f'<a href="{escape(ATLAS_EXAMPLE, quote=True)}">macro-F1 and recall by class</a> '
+        "to see how often the model recognized bullish and bearish views.",
+        "",
+        "</details>",
+    ])
 
 
 def guide(sections: list[dict]) -> str:
@@ -89,6 +113,7 @@ def guide(sections: list[dict]) -> str:
 
     return "\n\n".join([
         "<p>" + "".join(tabs) + "</p>",
+        research_atlas(),
         heading(execution, "execution", "Crowded execution", "Paper",
                 "paper/paper.pdf", "computation/code/tables.py"),
         "I proved that a Nash equilibrium exists for every inventory profile in a model of singular price impact. "

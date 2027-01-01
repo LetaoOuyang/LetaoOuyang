@@ -474,6 +474,22 @@ class ReadmeTests(unittest.TestCase):
                         self.assertEqual(readme.count(f'src="assets/ledger/{layout}/{item["id"]}.svg"'), 1)
                         self.assertEqual(readme.count(f'/ledger/{layout}-dark/{item["id"]}.svg"'), 1)
 
+    def test_atlas_links_to_the_public_collection_and_the_featured_decision(self) -> None:
+        atlas = build_readme.research_atlas()
+        parser = validate_profile.ReadmeLinks()
+        parser.feed(atlas)
+        parser.close()
+        overview, selection = parser.links
+        self.assertEqual(overview["href"], "https://theodore-ouyang-research-atlas.jiligualapiqiu.chatgpt.site/")
+        self.assertEqual(overview["images"][0][0], "assets/readme/atlas.svg")
+        self.assertIn("Research Atlas", overview["images"][0][1])
+        self.assertEqual(selection["href"], overview["href"] + "?study=financial-llm&step=R6#path")
+        self.assertEqual(selection["images"], [])
+        self.assertIn("<details>", atlas)
+        self.assertIn("75.25%", atlas)
+        self.assertNotIn("<script", atlas.lower())
+        self.assertEqual(build_readme.build(self.config).count(atlas), 1)
+
     def test_guide_preserves_section_targets_and_distinct_reproduction_scripts(self) -> None:
         sections = self.config["sections"]
         guide = build_readme.guide(sections)
@@ -484,7 +500,9 @@ class ReadmeTests(unittest.TestCase):
         self.assertEqual([link["href"] for link in parser.links[:5]], [
             "#research", "#engineering", "#law", "#blog", "#me",
         ])
-        targets = [link["href"] for link in parser.links[5:]]
+        self.assertEqual(parser.links[5]["href"], build_readme.ATLAS_URL)
+        self.assertEqual(parser.links[6]["href"], build_readme.ATLAS_EXAMPLE)
+        targets = [link["href"] for link in parser.links[7:]]
         self.assertEqual(len(targets), 6)
         for start in (0, 3):
             base = targets[start].removesuffix("/README.md#research-map")
@@ -494,7 +512,9 @@ class ReadmeTests(unittest.TestCase):
         self.assertTrue(targets[2].endswith("/computation/code/tables.py"))
         self.assertTrue(targets[4].endswith("/src/icfa/origin.py"))
         self.assertTrue(targets[5].endswith("/reproduce/archive_census.py"))
-        self.assertEqual(len({link["images"][0][1] for link in parser.links}), 11)
+        art = [link["images"][0][1] for link in parser.links if link["images"]]
+        self.assertEqual(len(art), 12)
+        self.assertEqual(len(set(art)), 12)
 
     def test_one_layout_shows_at_every_viewport_width(self) -> None:
         def matches(media: str, width: int) -> bool:

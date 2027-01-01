@@ -5,6 +5,15 @@
 
 <p><a href="#research" title="Research"><img src="assets/readme/research.svg" alt="Research" width="25%" height="48" align="top"></a><a href="#engineering" title="Engineering"><img src="assets/readme/engineering.svg" alt="Engineering" width="31%" height="48" align="top"></a><a href="#law" title="Law"><img src="assets/readme/law.svg" alt="Law" width="15%" height="48" align="top"></a><a href="#blog" title="Blog"><img src="assets/readme/blog.svg" alt="Blog" width="16%" height="48" align="top"></a><a href="#me" title="Me"><img src="assets/readme/me.svg" alt="Me" width="13%" height="48" align="top"></a></p>
 
+<p><a name="research-atlas"></a><a href="https://theodore-ouyang-research-atlas.jiligualapiqiu.chatgpt.site/" title="Open the interactive Research Atlas for nine studies"><img src="assets/readme/atlas.svg" alt="Open the interactive Research Atlas for nine studies" width="100%" height="104" align="top"></a></p>
+
+<details>
+<summary>What can 75.25% accuracy hide?</summary>
+
+My first financial language model got 76 of 101 examples right on the development set. It called every example neutral. I started tracking <a href="https://theodore-ouyang-research-atlas.jiligualapiqiu.chatgpt.site/?study=financial-llm&amp;step=R6#path">macro-F1 and recall by class</a> to see how often the model recognized bullish and bearish views.
+
+</details>
+
 <p><a href="https://github.com/LetaoOuyang/RESEARCH-Crowded-Execution-under-Singular-Price-Impact/blob/main/README.md#research-map" title="Crowded execution · Research map"><img src="assets/readme/execution.svg" alt="Crowded execution · Research map" width="52%" height="38" align="top"></a><a href="https://github.com/LetaoOuyang/RESEARCH-Crowded-Execution-under-Singular-Price-Impact/blob/main/paper/paper.pdf" title="Crowded execution · Paper"><img src="assets/readme/paper.svg" alt="Crowded execution · Paper" width="19%" height="38" align="top"></a><a href="https://github.com/LetaoOuyang/RESEARCH-Crowded-Execution-under-Singular-Price-Impact/blob/main/computation/code/tables.py" title="Reproduce Crowded execution"><img src="assets/readme/reproduce.svg" alt="Reproduce Crowded execution" width="29%" height="38" align="top"></a></p>
 
 I proved that a Nash equilibrium exists for every inventory profile in a model of singular price impact. When six traders each sell one unit under power-law impact (γ = 0.42), competition costs **15.6% more** than coordination.
